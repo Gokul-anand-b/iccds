@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICCDS 2026 - International Conference on Computing and Data Science</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <script defer src="https://use.fontawesome.com/releases/v6.3.0/js/all.js"></script>
+  
+  <style>
+    :root {
+      --primary: #000000;
+      --secondary: #FFD700;
+      --accent: #B8860B;
+      --dark: #0a0a0a;
+      --light: #f8f9fa;
+      --gradient: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+      --gradient-reverse: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+      --card-bg: rgba(255, 215, 0, 0.05);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.8);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: var(--primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    
+    /* Advanced Splash Screen */
+    #splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    
+    .splash-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .splash-content {
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      transform: scale(0.8);
+      opacity: 0;
+      animation: content-zoom-in 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      animation-delay: 0.5s;
+    }
+    
+    @keyframes content-zoom-in {
+      0% {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .splash-title {
+      font-family: 'Cinzel', serif;
+      font-size: 6rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 5px;
+    }
+    
+    .splash-title span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(50px) scale(0.5);
+      filter: blur(10px);
+      animation: letter-zoom 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    
+    @keyframes letter-zoom {
+      0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.5);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    
+    .splash-subtitle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      margin-top: 2rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: subtitle-fade 1.5s ease forwards;
+      animation-delay: 2s;
+      letter-spacing: 3px;
+      color: var(--text-primary);
+      position: relative;
+    }
+    
+    .splash-subtitle::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--gradient);
+      animation: line-expand 1s ease forwards;
+      animation-delay: 3s;
+    }
+    
+    @keyframes subtitle-fade {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes line-expand {
+      0% {
+        width: 0;
+      }
+      100% {
+        width: 100%;
+      }
+    }
+    
+    .splash-logo {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 2rem;
+      opacity: 0;
+      transform: scale(0.5);
+      animation: logo-zoom 1s ease forwards;
+      animation-delay: 1s;
+      
+    }
+    
+    @keyframes logo-zoom {
+      0% {
+        opacity: 0;
+        transform: scale(0.5);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    
+    .splash-loader {
+      width: 80px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      margin: 3rem auto 0;
+      overflow: hidden;
+      opacity: 0;
+      animation: loader-fade 0.5s ease forwards;
+      animation-delay: 3.5s;
+    }
+    
+    .splash-loader::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 2px;
+      animation: loader-fill 2s ease-in-out forwards;
+      animation-delay: 4s;
+    }
+    
+    @keyframes loader-fade {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    
+    @keyframes loader-fill {
+      0% {
+        width: 0%;
+      }
+      100% {
+        width: 100%;
+      }
+    }
+    
+    /* Advanced Background Elements */
+    .splash-grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        linear-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 215, 0, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      opacity: 0;
+      animation: grid-fade 2s ease forwards;
+      animation-delay: 0.5s;
+    }
+    
+    @keyframes grid-fade {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+    
+    .splash-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+      filter: blur(20px);
+      opacity: 0;
+      animation: orb-pulse 4s infinite alternate;
+    }
+    
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 1s;
+    }
+    
+    .orb-2 {
+      width: 200px;
+      height: 200px;
+      bottom: 15%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+    
+    .orb-3 {
+      width: 150px;
+      height: 150px;
+      top: 50%;
+      left: 80%;
+      animation-delay: 3s;
+    }
+    
+    @keyframes orb-pulse {
+      0% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 0.5;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0.3;
+        transform: scale(1.2);
+      }
+    }
+    
+    .splash-particle {
+      position: absolute;
+      background: var(--secondary);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-float 15s infinite linear;
+    }
+    
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .splash-line {
+      position: absolute;
+      background: var(--secondary);
+      opacity: 0.1;
+      animation: line-glow 3s infinite alternate;
+    }
+    
+    @keyframes line-glow {
+      0% {
+        opacity: 0.1;
+      }
+      100% {
+        opacity: 0.3;
+      }
+    }
+    
+    .splash-beam {
+      position: absolute;
+      width: 2px;
+      height: 0;
+      background: var(--gradient);
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: beam-extend 1.5s ease forwards;
+      animation-delay: 0.2s;
+    }
+    
+    @keyframes beam-extend {
+      0% {
+        height: 0;
+        opacity: 0;
+      }
+      100% {
+        height: 100%;
+        opacity: 0.3;
+      }
+    }
+    
+    /* Main Content Styles */
+    #main-content {
+      display: none;
+    }
+    
+    /* Rest of your existing CSS styles... */
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--gradient);
+      border-radius: 4px;
+    }
+    
+    /* Enhanced Navbar */
+    .navbar {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(15px);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .navbar.scrolled {
+      padding: 0.5rem 0;
+      background: rgba(10, 10, 10, 0.98);
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Updated Logo Container */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: nowrap;
+    }
+    
+    .logo {
+      height: 45px;
+      width: auto;
+      transition: all 0.3s ease;
+     
+      object-fit: contain;
+    }
+    
+    .logo:hover {
+      transform: scale(1.05);
+    }
+    
+    .brand-text {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      background: var(--gradient);
+      background-clip: text;
+      -webkit-background-clip: text; /* For Safari & Chrome */
+      color: transparent;
+      -webkit-text-fill-color: transparent; /* For Safari */
+      margin-left: 0.5rem;
+      white-space: nowrap;
+    }
+    
+    /* Updated Navigation */
+    .navbar-nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .nav-link {
+      color: rgba(255, 255, 255, 0.8) !important;
+      font-weight: 500;
+      position: relative;
+      transition: all 0.3s ease;
+      padding: 0.6rem 1rem !important;
+      border-radius: 8px;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      overflow: hidden;
+      z-index: 1;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: -1;
+      border-radius: 8px;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary) !important;
+      transform: translateY(-2px);
+    }
+    
+    .nav-link:hover::before {
+      opacity: 1;
+    }
+    
+    .nav-link.active {
+      color: var(--primary) !important;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    }
+    
+    .nav-link.active::before {
+      opacity: 1;
+    }
+    
+    .navbar-toggler {
+      border: none;
+      color: var(--secondary);
+      font-size: 1.3rem;
+      padding: 0.4rem 0.6rem;
+    }
+    
+    .navbar-toggler:focus {
+      box-shadow: none;
+    }
+    
+    /* Mobile Navigation */
+    @media (max-width: 991.98px) {
+      .navbar-collapse {
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-top: 1rem;
+        border: 1px solid rgba(255, 215, 0, 0.2);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+      
+      .navbar-nav {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+      }
+      
+      .nav-link {
+        padding: 0.8rem 1.2rem !important;
+        text-align: center;
+        font-size: 1rem;
+        margin: 0.2rem 0;
+      }
+      
+      .logo-container {
+        gap: 0.8rem;
+      }
+      
+      .logo {
+        height: 40px;
+      }
+      
+      .brand-text {
+        font-size: 1.2rem;
+        margin-left: 0.3rem;
+      }
+      
+      .splash-title {
+        font-size: 4rem;
+      }
+      
+      .splash-subtitle {
+        font-size: 1.3rem;
+      }
+    }
+    
+    /* Small mobile devices */
+    @media (max-width: 576px) {
+      .logo-container {
+        gap: 0.5rem;
+      }
+      
+      .logo {
+        height: 35px;
+      }
+      
+      .brand-text {
+        font-size: 1.1rem;
+        margin-left: 0.2rem;
+      }
+      
+      .navbar-brand {
+        margin-right: 0;
+      }
+      
+      .splash-title {
+        font-size: 3rem;
+      }
+      
+      .splash-subtitle {
+        font-size: 1rem;
+      }
+    }
+    
+    /* Extra small devices */
+    @media (max-width: 400px) {
+      .logo {
+        height: 30px;
+      }
+      
+      .brand-text {
+        font-size: 1rem;
+      }
+      
+      .logo-container {
+        gap: 0.3rem;
+      }
+      
+      .splash-title {
+        font-size: 2.5rem;
+      }
+      
+      .splash-subtitle {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.95));
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px; /* Account for fixed navbar */
+    }
+    
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: -1;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      background: var(--gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      font-weight: 300;
+      color: var(--secondary);
+    }
+    
+    .hero-date {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      font-family: 'Orbitron', sans-serif;
+      color: var(--secondary);
+    }
+    
+    .hero-date span {
+      color: var(--secondary);
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      background: var(--gradient);
+      color: var(--primary);
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      margin-top: 1rem;
+      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      animation: glow 2s infinite;
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    @keyframes glow {
+      0% {
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      }
+      50% {
+        box-shadow: 0 5px 25px rgba(255, 215, 0, 0.6);
+      }
+      100% {
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      }
+    }
+    
+    .matrix-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .matrix-char {
+      position: absolute;
+      color: rgba(255, 215, 0, 0.7);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      animation: matrix-fall 10s linear infinite;
+    }
+    
+    @keyframes matrix-fall {
+      0% {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+    
+    /* Section Styling */
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+    
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--secondary);
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 60%;
+      height: 5px;
+      background: var(--gradient);
+      bottom: -10px;
+      left: 0;
+      border-radius: 5px;
+    }
+    
+    /* About Section */
+    .about-section {
+      background: var(--dark);
+    }
+    
+    .about-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 2.5rem;
+      height: 100%;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .about-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .about-card:hover::before {
+      opacity: 0.05;
+    }
+    
+    .about-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+      position: relative;
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+    }
+    
+    .about-card h3::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 4px;
+      background: var(--gradient);
+      bottom: -8px;
+      left: 0;
+      border-radius: 2px;
+    }
+    
+    /* Committee Section */
+    .committee-section {
+      background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9));
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .committee-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: -1;
+    }
+    
+    .committee-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      transition: all 0.4s ease;
+    }
+    
+    .committee-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .committee-header {
+      background: var(--gradient);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.2rem;
+      font-family: 'Cinzel', serif;
+    }
+    
+    .committee-body {
+      padding: 2rem;
+    }
+    
+    .committee-member {
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .committee-member::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    
+    .member-name {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 0.2rem;
+    }
+    
+    .member-role {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    /* Call for Papers */
+    .cfp-section {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cfp-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.2;
+      z-index: -1;
+    }
+    
+    .topics-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    
+    .topic-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    
+    .topic-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .topic-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .topic-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+      position: relative;
+      font-family: 'Cinzel', serif;
+    }
+    
+    .topic-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .topic-card li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    
+    .topic-card li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    
+    .topic-card li:hover {
+      transform: translateX(5px);
+      color: var(--accent);
+    }
+    
+    /* Registration Section */
+    .registration-section {
+      background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9));
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .registration-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: -1;
+    }
+    
+    .dates-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 4rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .date-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 2.5rem 2rem;
+      min-width: 280px;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .date-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    
+    .date-card:hover::before {
+      opacity: 0.1;
+    }
+    
+    .date-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .date-title {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-family: 'Cinzel', serif;
+    }
+    
+    .date-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      color: var(--secondary);
+    }
+    
+    .cta-button {
+      display: inline-block;
+      background: var(--gradient);
+      color: var(--primary);
+      padding: 1.2rem 3rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+      margin-top: 2rem;
+      position: relative;
+      overflow: hidden;
+      font-size: 1.1rem;
+      font-family: 'Cinzel', serif;
+    }
+    
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.7s ease;
+    }
+    
+    .cta-button:hover::before {
+      left: 100%;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+    }
+    
+    /* Footer */
+    footer {
+      background: rgba(5, 5, 5, 0.95);
+      padding: 5rem 0 2rem;
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      position: relative;
+    }
+    
+    .footer-heading {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: var(--secondary);
+      position: relative;
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+    }
+    
+    .footer-heading::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 4px;
+      background: var(--gradient);
+      bottom: -8px;
+      left: 0;
+      border-radius: 2px;
+    }
+    
+    .contact-info {
+      margin-bottom: 2rem;
+    }
+    
+    .contact-info p {
+      margin-bottom: 1.5rem;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 215, 0, 0.1);
+      border-radius: 50%;
+      color: var(--secondary);
+      font-size: 1.3rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .social-icon::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .social-icon:hover::before {
+      transform: scale(1);
+    }
+    
+    .social-icon i {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .social-icon:hover {
+      color: var(--primary);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      margin-top: 3rem;
+      opacity: 0.7;
+    }
+    
+    /* Back to Top Button */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--gradient);
+      color: var(--primary);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    #backToTop:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    /* Digital Lines Animation */
+    .digital-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .line {
+      position: absolute;
+      background: var(--secondary);
+      opacity: 0.1;
+      animation: line-glow 3s infinite alternate;
+    }
+    
+    @keyframes line-glow {
+      0% {
+        opacity: 0.1;
+      }
+      100% {
+        opacity: 0.3;
+      }
+    }
+    
+    /* Particle Animation */
+    .particles-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .particle {
+      position: absolute;
+      background: var(--secondary);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-float 15s infinite linear;
+    }
+    
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    /* Text Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .stagger-animation > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    
+    .stagger-animation.visible > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .stagger-animation.visible > *:nth-child(1) { transition-delay: 0.1s; }
+    .stagger-animation.visible > *:nth-child(2) { transition-delay: 0.2s; }
+    .stagger-animation.visible > *:nth-child(3) { transition-delay: 0.3s; }
+    .stagger-animation.visible > *:nth-child(4) { transition-delay: 0.4s; }
+    .stagger-animation.visible > *:nth-child(5) { transition-delay: 0.5s; }
+    .stagger-animation.visible > *:nth-child(6) { transition-delay: 0.6s; }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.5rem;
+      }
+      
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.3rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .dates-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .date-card {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Advanced Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-container">
+      <!-- Background Elements -->
+      <div class="splash-grid"></div>
+      <div class="splash-beam"></div>
+      <div class="splash-orb orb-1"></div>
+      <div class="splash-orb orb-2"></div>
+      <div class="splash-orb orb-3"></div>
+      
+      <!-- Main Content -->
+      <div class="splash-content">
+        <img src="assets/ieee_cs.png" alt="IEEE Logo" class="splash-logo">
+        
+        <h1 class="splash-title">
+          <span>I</span>
+          <span>C</span>
+          <span>C</span>
+          <span>D</span>
+          <span>S</span>
+          <span>&nbsp;</span>
+          <span>2</span>
+          <span>6</span>
+        </h1>
+        
+        <h2 class="splash-subtitle">INTERNATIONAL CONFERENCE ON COMPUTING AND DATA SCIENCE</h2>
+        
+        <div class="splash-loader"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Website Content -->
+  <div id="main-content" style="display: none;">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <div class="logo-container">
+          <!-- First Logo -->
+          <img src="assets/college.png" alt="Rajalakshmi Engineering College Logo" class="logo">
+          
+          <!-- Second Logo -->
+          <img src="assets/ieee_cs.png" alt="IEEE Logo" class="logo">
+          
+          <!-- Brand Text -->
+          <span class="brand-text">ICCDS 2026</span>
+        </div>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#committee">Committee</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#call-for-papers">Call for Papers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#registration">Registration</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg"></div>
+      
+      <div class="matrix-bg" id="matrix-bg"></div>
+      <div class="particles-container" id="hero-particles"></div>
+      
+      <div class="container hero-content">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <h1 class="hero-title fade-in">INTERNATIONAL CONFERENCE ON COMPUTING AND DATA SCIENCE</h1>
+            <h2 class="hero-subtitle fade-in">ICCDS 2026</h2>
+            <div class="hero-date fade-in">
+              <span>9<sup>th</sup> & 10<sup>th</sup> October 2026</span>
+            </div>
+            <p class="lead mb-4 fade-in">Organized by Department of Computer Science and Engineering,<br>
+              Rajalakshmi Engineering College, Chennai, India</p>
+            <div class="hero-badge fade-in">
+              IEEE Conference Record No: #64403
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+      <div class="digital-lines" id="about-lines"></div>
+      <div class="particles-container" id="about-particles"></div>
+      
+      <div class="container">
+        <h2 class="section-title text-center fade-in">About ICCDS 2026</h2>
+        
+        <div class="row mt-5 stagger-animation">
+          <div class="col-lg-4 mb-4">
+            <div class="about-card">
+              <h3>About College</h3>
+              <p>Rajalakshmi Engineering College, an Autonomous institution affiliated to Anna University, Chennai, was established in 1997 under the aegis of Rajalakshmi Educational Trust.</p>
+              <p>The College has grown from strength to strength in the last 25 years and progressing towards Excellence in Engineering Education, Research and Development.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 mb-4">
+            <div class="about-card">
+              <h3>About Department</h3>
+              <p>Since its inception in 1997, the Department of Computer Science and Engineering has been continuously making progress in teaching and R&D activities.</p>
+              <p>The Department has been maintaining active interaction with industries and has been recognized as Collaborative Research Centre by Anna University.</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 mb-4">
+            <div class="about-card">
+              <h3>About Conference</h3>
+              <p>This conference focuses on the evolving requirement for intelligent computing and data science, presenting an integrated platform for advanced and multi-disciplinary research.</p>
+              <p>ICCDS-2026 is the platform where academicians and industry researchers present their contemporary findings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Committee Section -->
+    <section id="committee" class="committee-section">
+      <div class="committee-bg"></div>
+      <div class="digital-lines" id="committee-lines"></div>
+      <div class="particles-container" id="committee-particles"></div>
+      
+      <div class="container">
+        <h2 class="section-title text-center fade-in">Committee</h2>
+        
+        <div class="row mt-5 stagger-animation">
+          <div class="col-lg-4">
+            <div class="committee-card">
+              <div class="committee-header">
+                CHIEF PATRONS
+              </div>
+              <div class="committee-body">
+                <div class="committee-member">
+                  <div class="member-name">Mr. S. Meganathan</div>
+                  <div class="member-role">Correspondent, Rajalakshmi Institutions</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Dr. (Mrs). Thangam Meganathan</div>
+                  <div class="member-role">Chairperson, Rajalakshmi Institutions</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Mr. Abhay Shankar Meganathan</div>
+                  <div class="member-role">Vice Chairman, Rajalakshmi Engineering College</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4">
+            <div class="committee-card">
+              <div class="committee-header">
+                PATRONS
+              </div>
+              <div class="committee-body">
+                <div class="committee-member">
+                  <div class="member-name">Dr. C.R. Muthukrishnan</div>
+                  <div class="member-role">Advisor, Rajalakshmi Institutions</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Dr. S.N. Murugesan</div>
+                  <div class="member-role">Principal, Rajalakshmi Engineering College</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Dr. V. Murali Bhaskaran</div>
+                  <div class="member-role">Dean-Academics, Rajalakshmi Engineering College</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Dr. K. Porkumaran</div>
+                  <div class="member-role">Chairman, IEEE Madras Section & Principal</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4">
+            <div class="committee-card">
+              <div class="committee-header">
+                CONVENER & COORDINATORS
+              </div>
+              <div class="committee-body">
+                <div class="committee-member">
+                  <div class="member-name">Dr. P. Kumar</div>
+                  <div class="member-role">Professor and Head, Department of CSE</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Dr. K. Ananthajothi</div>
+                  <div class="member-role">Professor, Department of CSE</div>
+                </div>
+                
+                <div class="committee-member">
+                  <div class="member-name">Dr. N. Duraimurugan</div>
+                  <div class="member-role">Associate Professor, Department of CSE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call for Papers Section -->
+    <section id="call-for-papers" class="cfp-section">
+      <div class="cfp-bg"></div>
+      <div class="digital-lines" id="cfp-lines"></div>
+      <div class="particles-container" id="cfp-particles"></div>
+      
+      <div class="container">
+        <h2 class="section-title text-center fade-in">Call for Papers</h2>
+        
+        <div class="text-center mb-5 fade-in">
+          <p class="lead">We solicit original research and technical papers which have not published elsewhere.</p>
+          <p>Paper submissions will be reviewed and evaluated based on the originality, technical quality and relevance to conference.</p>
+        </div>
+        
+        <h4 class="text-center mb-4 fade-in" style="color: var(--accent);">TOPICS OF INTEREST INCLUDE, BUT NOT LIMITED TO</h4>
+        
+        <div class="topics-container stagger-animation">
+          <div class="topic-card">
+            <h4>Computing Technologies</h4>
+            <ul>
+              <li>Artificial Intelligence</li>
+              <li>Machine Learning</li>
+              <li>Deep Learning</li>
+              <li>Cloud Computing</li>
+              <li>Distributed Computing</li>
+              <li>Mobile & Pervasive Computing</li>
+              <li>Green Computing</li>
+            </ul>
+          </div>
+          
+          <div class="topic-card">
+            <h4>Data Science & Analytics</h4>
+            <ul>
+              <li>Data Science</li>
+              <li>Big Data Analytics</li>
+              <li>Natural Language Processing</li>
+              <li>Medical Image Processing</li>
+              <li>Digital Image Processing</li>
+            </ul>
+          </div>
+          
+          <div class="topic-card">
+            <h4>Networking & Security</h4>
+            <ul>
+              <li>Internet of Things</li>
+              <li>Smart Networking</li>
+              <li>Adhoc Networks</li>
+              <li>Wireless Sensor Networks</li>
+              <li>Network & Data Security</li>
+              <li>Network Protocols, QOS</li>
+            </ul>
+          </div>
+          
+          <div class="topic-card">
+            <h4>Emerging Technologies</h4>
+            <ul>
+              <li>Human Computer Interaction</li>
+              <li>Virtual Reality & Augmented Reality</li>
+              <li>Information and Data Security</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="registration" class="registration-section">
+      <div class="registration-bg"></div>
+      <div class="digital-lines" id="registration-lines"></div>
+      <div class="particles-container" id="registration-particles"></div>
+      
+      <div class="container">
+        <h2 class="section-title text-center fade-in">Important Dates</h2>
+        
+        <div class="dates-container stagger-animation">
+          <div class="date-card">
+            <div class="date-title">Full Paper Submission</div>
+            <div class="date-value">15<sup>th</sup> August, 2026</div>
+          </div>
+          
+          <div class="date-card">
+            <div class="date-title">Notification Acceptance</div>
+            <div class="date-value">28<sup>th</sup> July, 2026</div>
+          </div>
+          
+          <div class="date-card">
+            <div class="date-title">Conference Dates</div>
+            <div class="date-value">9<sup>th</sup> & 10<sup>th</sup> Oct, 2026</div>
+          </div>
+        </div>
+        
+        <a href="register.html" class="cta-button fade-in">
+          Register Now
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6 mb-5 mb-lg-0">
+            <h4 class="footer-heading fade-in">Reach Us</h4>
+            <div class="contact-info fade-in">
+              <h5>Rajalakshmi Engineering College</h5>
+              <p>An Autonomous institution<br>
+                Affiliated to Anna University, Chennai<br>
+                Rajalakshmi Nagar, Thandalam<br>
+                Chennai - 602105</p>
+            </div>
+          </div>
+          
+          <div class="col-lg-6">
+            <h4 class="footer-heading fade-in">Contact Us</h4>
+            <div class="contact-info fade-in">
+              <p><strong>Dr. N. Duraimurugan</strong><br>
+                Associate Professor, Department of CSE<br>
+                <a href="tel:9944915267" class="text-white"><i class="fas fa-phone me-2"></i>9944915267</a>
+              </p>
+              
+              <p><strong>Dr. K. Ananthajothi</strong><br>
+                Professor, Department of CSE<br>
+                <a href="tel:9994075769" class="text-white"><i class="fas fa-phone me-2"></i>9994075769</a>
+              </p>
+            </div>
+            
+            <div class="social-icons fade-in">
+              <a href="https://instagram.com/rec_chennai" class="social-icon" target="_blank">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="mailto:iccds@rajalakshmi.edu.in" class="social-icon">
+                <i class="fas fa-envelope"></i>
+              </a>
+              <a href="https://www.linkedin.com/school/rajalakshmi-engineering-college/" class="social-icon" target="_blank">
+                <i class="fab fa-linkedin"></i>
+              </a>
+              <a href="https://maps.app.goo.gl/AfS8xrMZ1v4fxAi16" class="social-icon" target="_blank">
+                <i class="fas fa-location-dot"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="copyright fade-in">
+          <p>&copy; Copyrights 2026. All rights reserved | Rajalakshmi Engineering College</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript -->
+  <script>
+    // Advanced Splash Screen Animation
+    function runSplashAnimation() {
+      const splashScreen = document.getElementById('splash-screen');
+      const mainContent = document.getElementById('main-content');
+      const titleSpans = document.querySelectorAll('.splash-title span');
+      
+      // Create advanced background elements
+      createSplashBackground();
+      
+      // Set up letter animations with staggered delays
+      titleSpans.forEach((span, index) => {
+        span.style.animationDelay = `${1.5 + (index * 0.15)}s`;
+      });
+      
+      // Transition to main content after animation sequence
+      setTimeout(() => {
+        splashScreen.style.transition = 'opacity 1s ease';
+        splashScreen.style.opacity = '0';
+        
+        setTimeout(() => {
+          splashScreen.style.display = 'none';
+          mainContent.style.display = 'block';
+          
+          // Initialize main website animations
+          initMainWebsite();
+        }, 1000);
+      }, 6500);
+    }
+    
+    // Create advanced background elements
+    function createSplashBackground() {
+      const splashContainer = document.querySelector('.splash-container');
+      
+      // Create particles
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('splash-particle');
+        
+        // Random properties
+        const size = Math.random() * 5 + 1;
+        const left = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = Math.random() * 10 + 15;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${left}%`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        splashContainer.appendChild(particle);
+      }
+      
+      // Create digital lines
+      for (let i = 0; i < 15; i++) {
+        const line = document.createElement('div');
+        line.classList.add('splash-line');
+        
+        // Random properties
+        const top = Math.random() * 100;
+        const left = Math.random() * 100;
+        const width = Math.random() * 200 + 50;
+        const height = Math.random() * 3 + 1;
+        const rotation = Math.random() * 360;
+        const delay = Math.random() * 3;
+        
+        line.style.top = `${top}%`;
+        line.style.left = `${left}%`;
+        line.style.width = `${width}px`;
+        line.style.height = `${height}px`;
+        line.style.transform = `rotate(${rotation}deg)`;
+        line.style.animationDelay = `${delay}s`;
+        
+        splashContainer.appendChild(line);
+      }
+    }
+    
+    // Navbar scroll effect
+    function initNavbarScroll() {
+      window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+    }
+    
+    // Back to top button
+    function initBackToTop() {
+      const backToTopButton = document.getElementById('backToTop');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          backToTopButton.classList.add('show');
+        } else {
+          backToTopButton.classList.remove('show');
+        }
+      });
+      
+      backToTopButton.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    }
+    
+    // Smooth scrolling for navigation links
+    function initSmoothScrolling() {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+              link.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Close mobile menu when clicking a link
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            if (navbarCollapse.classList.contains('show')) {
+              const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+              bsCollapse.hide();
+            }
+          }
+        });
+      });
+    }
+    
+    // Matrix animation
+    function createMatrix() {
+      const container = document.getElementById('matrix-bg');
+      const chars = '';
+      
+      for (let i = 0; i < 100; i++) {
+        const char = document.createElement('div');
+        char.classList.add('matrix-char');
+        
+        // Random properties
+        const left = Math.random() * 100;
+        const delay = Math.random() * 10;
+        const duration = Math.random() * 10 + 10;
+        const charIndex = Math.floor(Math.random() * chars.length);
+        
+        char.textContent = chars[charIndex];
+        char.style.left = `${left}%`;
+        char.style.animationDelay = `${delay}s`;
+        char.style.animationDuration = `${duration}s`;
+        
+        container.appendChild(char);
+      }
+    }
+    
+    // Digital lines animation
+    function createDigitalLines(containerId) {
+      const container = document.getElementById(containerId);
+      
+      for (let i = 0; i < 20; i++) {
+        const line = document.createElement('div');
+        line.classList.add('line');
+        
+        // Random properties
+        const top = Math.random() * 100;
+        const left = Math.random() * 100;
+        const width = Math.random() * 200 + 50;
+        const height = Math.random() * 3 + 1;
+        const rotation = Math.random() * 360;
+        const delay = Math.random() * 3;
+        
+        line.style.top = `${top}%`;
+        line.style.left = `${left}%`;
+        line.style.width = `${width}px`;
+        line.style.height = `${height}px`;
+        line.style.transform = `rotate(${rotation}deg)`;
+        line.style.animationDelay = `${delay}s`;
+        
+        container.appendChild(line);
+      }
+    }
+    
+    // Particle animation
+    function createParticles(containerId, count = 30) {
+      const container = document.getElementById(containerId);
+      
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random properties
+        const size = Math.random() * 5 + 1;
+        const left = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = Math.random() * 10 + 15;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${left}%`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+    
+    // Fade in animation on scroll
+    function checkFadeIn() {
+      const fadeElements = document.querySelectorAll('.fade-in, .stagger-animation');
+      
+      fadeElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('visible');
+        }
+      });
+    }
+    
+    // Initialize main website
+    function initMainWebsite() {
+      initNavbarScroll();
+      initBackToTop();
+      initSmoothScrolling();
+      
+      createMatrix();
+      createDigitalLines('about-lines');
+      createDigitalLines('committee-lines');
+      createDigitalLines('cfp-lines');
+      createDigitalLines('registration-lines');
+      
+      createParticles('hero-particles', 50);
+      createParticles('about-particles', 30);
+      createParticles('committee-particles', 30);
+      createParticles('cfp-particles', 30);
+      createParticles('registration-particles', 30);
+      
+      // Initial check for fade in elements
+      checkFadeIn();
+      
+      // Check for fade in elements on scroll
+      window.addEventListener('scroll', checkFadeIn);
+    }
+    
+    // Start the splash animation when page loads
+    document.addEventListener('DOMContentLoaded', runSplashAnimation);
+  </script>
+</body>
+</html>
