@@ -18,16 +18,17 @@
   
   <style>
     :root {
-      --primary: #000000;
-      --secondary: #FFD700;
-      --accent: #B8860B;
-      --dark: #0a0a0a;
-      --light: #f8f9fa;
-      --gradient: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
-      --gradient-reverse: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
-      --card-bg: rgba(255, 215, 0, 0.05);
-      --text-primary: #ffffff;
-      --text-secondary: rgba(255, 255, 255, 0.8);
+      --primary: #4A148C;
+      --secondary: #7B1FA2;
+      --accent: #E1BEE7;
+      --dark: #1A1A1A;
+      --light: #ffffff;
+      --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      --gradient-reverse: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-primary: #333333;
+      --text-secondary: #666666;
+      --glass-border: rgba(123, 31, 162, 0.12);
     }
     
     * {
@@ -40,7 +41,7 @@
       font-family: 'Montserrat', sans-serif;
       overflow-x: hidden;
       scroll-behavior: smooth;
-      background-color: var(--primary);
+      background-color: var(--light);
       color: var(--text-primary);
       line-height: 1.6;
     }
@@ -52,7 +53,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+      background: radial-gradient(circle at center, #f5f5f5 0%, #ffffff 100%);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -99,6 +100,7 @@
       display: inline-block;
       text-transform: uppercase;
       letter-spacing: 5px;
+      color: var(--primary);
     }
     
     .splash-title span {
@@ -176,7 +178,6 @@
       transform: scale(0.5);
       animation: logo-zoom 1s ease forwards;
       animation-delay: 1s;
-      
     }
     
     @keyframes logo-zoom {
@@ -193,7 +194,7 @@
     .splash-loader {
       width: 80px;
       height: 4px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.1);
       border-radius: 2px;
       margin: 3rem auto 0;
       overflow: hidden;
@@ -233,149 +234,10 @@
       }
     }
     
-    /* Advanced Background Elements */
-    .splash-grid {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: 
-        linear-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 215, 0, 0.05) 1px, transparent 1px);
-      background-size: 50px 50px;
-      opacity: 0;
-      animation: grid-fade 2s ease forwards;
-      animation-delay: 0.5s;
-    }
-    
-    @keyframes grid-fade {
-      0% {
-        opacity: 0;
-      }
-      100% {
-        opacity: 1;
-      }
-    }
-    
-    .splash-orb {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
-      filter: blur(20px);
-      opacity: 0;
-      animation: orb-pulse 4s infinite alternate;
-    }
-    
-    .orb-1 {
-      width: 300px;
-      height: 300px;
-      top: 10%;
-      left: 10%;
-      animation-delay: 1s;
-    }
-    
-    .orb-2 {
-      width: 200px;
-      height: 200px;
-      bottom: 15%;
-      right: 15%;
-      animation-delay: 2s;
-    }
-    
-    .orb-3 {
-      width: 150px;
-      height: 150px;
-      top: 50%;
-      left: 80%;
-      animation-delay: 3s;
-    }
-    
-    @keyframes orb-pulse {
-      0% {
-        opacity: 0;
-        transform: scale(0.8);
-      }
-      50% {
-        opacity: 0.5;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 0.3;
-        transform: scale(1.2);
-      }
-    }
-    
-    .splash-particle {
-      position: absolute;
-      background: var(--secondary);
-      border-radius: 50%;
-      opacity: 0;
-      animation: particle-float 15s infinite linear;
-    }
-    
-    @keyframes particle-float {
-      0% {
-        transform: translateY(100vh) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.7;
-      }
-      90% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateY(-100px) rotate(360deg);
-        opacity: 0;
-      }
-    }
-    
-    .splash-line {
-      position: absolute;
-      background: var(--secondary);
-      opacity: 0.1;
-      animation: line-glow 3s infinite alternate;
-    }
-    
-    @keyframes line-glow {
-      0% {
-        opacity: 0.1;
-      }
-      100% {
-        opacity: 0.3;
-      }
-    }
-    
-    .splash-beam {
-      position: absolute;
-      width: 2px;
-      height: 0;
-      background: var(--gradient);
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      animation: beam-extend 1.5s ease forwards;
-      animation-delay: 0.2s;
-    }
-    
-    @keyframes beam-extend {
-      0% {
-        height: 0;
-        opacity: 0;
-      }
-      100% {
-        height: 100%;
-        opacity: 0.3;
-      }
-    }
-    
     /* Main Content Styles */
     #main-content {
       display: none;
     }
-    
-    /* Rest of your existing CSS styles... */
     
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
@@ -391,42 +253,42 @@
       border-radius: 4px;
     }
     
-    /* Enhanced Navbar */
-    .navbar {
-      background: rgba(10, 10, 10, 0.95);
-      backdrop-filter: blur(15px);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      padding: 0.8rem 0;
-      border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    /* Enhanced Header with Navigation */
+    .header {
       position: fixed;
-      width: 100%;
       top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
       z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     }
     
-    .navbar.scrolled {
-      padding: 0.5rem 0;
-      background: rgba(10, 10, 10, 0.98);
-      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    .header.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
     }
     
-    /* Updated Logo Container */
     .logo-container {
       display: flex;
+      gap: 18px;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: nowrap;
     }
     
-    .logo {
-      height: 45px;
-      width: auto;
-      transition: all 0.3s ease;
-     
-      object-fit: contain;
+    .logo-left, .logo-right {
+      height: 40px;
+      transition: all 0.35s cubic-bezier(.175,.885,.32,1.275);
+      filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
     }
     
-    .logo:hover {
+    .logo-left:hover, .logo-right:hover {
       transform: scale(1.05);
     }
     
@@ -436,183 +298,91 @@
       font-size: 1.4rem;
       background: var(--gradient);
       background-clip: text;
-      -webkit-background-clip: text; /* For Safari & Chrome */
+      -webkit-background-clip: text;
       color: transparent;
-      -webkit-text-fill-color: transparent; /* For Safari */
+      -webkit-text-fill-color: transparent;
       margin-left: 0.5rem;
       white-space: nowrap;
     }
     
-    /* Updated Navigation */
-    .navbar-nav {
-      display: flex;
-      flex-direction: row;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .nav-link {
-      color: rgba(255, 255, 255, 0.8) !important;
-      font-weight: 500;
-      position: relative;
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1200;
+      padding: 8px;
+      border-radius: 4px;
       transition: all 0.3s ease;
-      padding: 0.6rem 1rem !important;
-      border-radius: 8px;
-      font-family: 'Cinzel', serif;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      overflow: hidden;
-      z-index: 1;
-      font-size: 0.9rem;
-      white-space: nowrap;
     }
     
-    .nav-link::before {
+    .mobile-menu-btn:hover {
+      background: rgba(123, 31, 162, 0.1);
+    }
+    
+    /* Navigation */
+    .navbar {
+      display: flex;
+      gap: 14px;
+    }
+    
+    .navbar a {
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(123, 31, 162, 0.1);
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.45s cubic-bezier(.175,.885,.32,1.275);
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .navbar a::after {
       content: '';
       position: absolute;
-      top: 0;
+      bottom: 0;
       left: 0;
       width: 100%;
-      height: 100%;
-      background: var(--gradient);
-      opacity: 0;
-      transition: all 0.3s ease;
-      z-index: -1;
-      border-radius: 8px;
+      height: 2px;
+      background: var(--secondary);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s ease;
     }
     
-    .nav-link:hover {
-      color: var(--primary) !important;
-      transform: translateY(-2px);
+    .navbar a:hover {
+      background: rgba(123, 31, 162, 0.09);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
     }
     
-    .nav-link:hover::before {
-      opacity: 1;
+    .navbar a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
     }
     
-    .nav-link.active {
-      color: var(--primary) !important;
-      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    .navbar a.active {
+      background: rgba(123, 31, 162, 0.15);
+      color: var(--primary);
+      box-shadow: 0 4px 15px rgba(123, 31, 162, 0.2);
     }
     
-    .nav-link.active::before {
-      opacity: 1;
+    .navbar a.active::after {
+      transform: scaleX(1);
     }
     
-    .navbar-toggler {
-      border: none;
-      color: var(--secondary);
-      font-size: 1.3rem;
-      padding: 0.4rem 0.6rem;
-    }
-    
-    .navbar-toggler:focus {
-      box-shadow: none;
-    }
-    
-    /* Mobile Navigation */
-    @media (max-width: 991.98px) {
-      .navbar-collapse {
-        background: rgba(10, 10, 10, 0.98);
-        backdrop-filter: blur(20px);
-        padding: 1.5rem;
-        border-radius: 15px;
-        margin-top: 1rem;
-        border: 1px solid rgba(255, 215, 0, 0.2);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-      }
-      
-      .navbar-nav {
-        flex-direction: column;
-        gap: 0.5rem;
-        align-items: stretch;
-      }
-      
-      .nav-link {
-        padding: 0.8rem 1.2rem !important;
-        text-align: center;
-        font-size: 1rem;
-        margin: 0.2rem 0;
-      }
-      
-      .logo-container {
-        gap: 0.8rem;
-      }
-      
-      .logo {
-        height: 40px;
-      }
-      
-      .brand-text {
-        font-size: 1.2rem;
-        margin-left: 0.3rem;
-      }
-      
-      .splash-title {
-        font-size: 4rem;
-      }
-      
-      .splash-subtitle {
-        font-size: 1.3rem;
-      }
-    }
-    
-    /* Small mobile devices */
-    @media (max-width: 576px) {
-      .logo-container {
-        gap: 0.5rem;
-      }
-      
-      .logo {
-        height: 35px;
-      }
-      
-      .brand-text {
-        font-size: 1.1rem;
-        margin-left: 0.2rem;
-      }
-      
-      .navbar-brand {
-        margin-right: 0;
-      }
-      
-      .splash-title {
-        font-size: 3rem;
-      }
-      
-      .splash-subtitle {
-        font-size: 1rem;
-      }
-    }
-    
-    /* Extra small devices */
-    @media (max-width: 400px) {
-      .logo {
-        height: 30px;
-      }
-      
-      .brand-text {
-        font-size: 1rem;
-      }
-      
-      .logo-container {
-        gap: 0.3rem;
-      }
-      
-      .splash-title {
-        font-size: 2.5rem;
-      }
-      
-      .splash-subtitle {
-        font-size: 0.9rem;
-      }
-    }
-
     /* Hero Section */
     .hero-section {
       min-height: 100vh;
-      background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.95));
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95));
       display: flex;
       align-items: center;
       position: relative;
@@ -629,7 +399,7 @@
       background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
       background-size: cover;
       background-position: center;
-      opacity: 0.3;
+      opacity: 0.1;
       z-index: -1;
     }
     
@@ -667,10 +437,10 @@
       position: relative;
       display: inline-block;
       padding: 0.5rem 1.5rem;
-      background: rgba(255, 215, 0, 0.1);
+      background: rgba(123, 31, 162, 0.1);
       border-radius: 50px;
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.2);
+      border: 1px solid rgba(123, 31, 162, 0.2);
       font-family: 'Orbitron', sans-serif;
       color: var(--secondary);
     }
@@ -682,61 +452,25 @@
     .hero-badge {
       display: inline-block;
       background: var(--gradient);
-      color: var(--primary);
+      color: var(--light);
       padding: 0.5rem 1.5rem;
       border-radius: 50px;
       font-weight: 600;
       margin-top: 1rem;
-      box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      box-shadow: 0 5px 15px rgba(123, 31, 162, 0.3);
       animation: glow 2s infinite;
       font-family: 'Orbitron', sans-serif;
     }
     
     @keyframes glow {
       0% {
-        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+        box-shadow: 0 5px 15px rgba(123, 31, 162, 0.3);
       }
       50% {
-        box-shadow: 0 5px 25px rgba(255, 215, 0, 0.6);
+        box-shadow: 0 5px 25px rgba(123, 31, 162, 0.6);
       }
       100% {
-        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
-      }
-    }
-    
-    .matrix-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-    
-    .matrix-char {
-      position: absolute;
-      color: rgba(255, 215, 0, 0.7);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.2rem;
-      animation: matrix-fall 10s linear infinite;
-    }
-    
-    @keyframes matrix-fall {
-      0% {
-        transform: translateY(-100px);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(100vh);
-        opacity: 0;
+        box-shadow: 0 5px 15px rgba(123, 31, 162, 0.3);
       }
     }
     
@@ -755,7 +489,7 @@
       display: inline-block;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--secondary);
+      color: var(--primary);
     }
     
     .section-title::after {
@@ -771,7 +505,7 @@
     
     /* About Section */
     .about-section {
-      background: var(--dark);
+      background: var(--light);
     }
     
     .about-card {
@@ -780,10 +514,11 @@
       padding: 2.5rem;
       height: 100%;
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(123, 31, 162, 0.1);
       transition: all 0.4s ease;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
     
     .about-card::before {
@@ -801,7 +536,7 @@
     
     .about-card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
     }
     
     .about-card:hover::before {
@@ -811,7 +546,7 @@
     .about-card h3 {
       font-size: 1.8rem;
       margin-bottom: 1.5rem;
-      color: var(--secondary);
+      color: var(--primary);
       position: relative;
       display: inline-block;
       font-family: 'Cinzel', serif;
@@ -830,7 +565,7 @@
     
     /* Committee Section */
     .committee-section {
-      background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9));
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
       position: relative;
       overflow: hidden;
     }
@@ -844,7 +579,7 @@
       background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
       background-size: cover;
       background-position: center;
-      opacity: 0.3;
+      opacity: 0.1;
       z-index: -1;
     }
     
@@ -854,20 +589,21 @@
       overflow: hidden;
       margin-bottom: 2rem;
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(123, 31, 162, 0.1);
       transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
     
     .committee-card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
     }
     
     .committee-header {
       background: var(--gradient);
       padding: 1.5rem;
       text-align: center;
-      color: var(--primary);
+      color: var(--light);
       font-weight: 600;
       font-size: 1.2rem;
       font-family: 'Cinzel', serif;
@@ -890,13 +626,13 @@
       top: 0.5rem;
       width: 8px;
       height: 8px;
-      background: var(--accent);
+      background: var(--secondary);
       border-radius: 50%;
     }
     
     .member-name {
       font-weight: 600;
-      color: var(--secondary);
+      color: var(--primary);
       margin-bottom: 0.2rem;
     }
     
@@ -907,7 +643,7 @@
     
     /* Call for Papers */
     .cfp-section {
-      background: var(--dark);
+      background: var(--light);
       position: relative;
       overflow: hidden;
     }
@@ -921,7 +657,7 @@
       background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
       background-size: cover;
       background-position: center;
-      opacity: 0.2;
+      opacity: 0.1;
       z-index: -1;
     }
     
@@ -937,10 +673,11 @@
       border-radius: 15px;
       padding: 2rem;
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(123, 31, 162, 0.1);
       transition: all 0.4s ease;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
     
     .topic-card::before {
@@ -962,13 +699,13 @@
     
     .topic-card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
     }
     
     .topic-card h4 {
       font-size: 1.5rem;
       margin-bottom: 1.5rem;
-      color: var(--secondary);
+      color: var(--primary);
       position: relative;
       font-family: 'Cinzel', serif;
     }
@@ -989,18 +726,18 @@
       content: '▸';
       position: absolute;
       left: 0;
-      color: var(--accent);
+      color: var(--secondary);
       font-weight: bold;
     }
     
     .topic-card li:hover {
       transform: translateX(5px);
-      color: var(--accent);
+      color: var(--secondary);
     }
     
     /* Registration Section */
     .registration-section {
-      background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9));
+      background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -1015,7 +752,7 @@
       background: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
       background-size: cover;
       background-position: center;
-      opacity: 0.3;
+      opacity: 0.1;
       z-index: -1;
     }
     
@@ -1034,9 +771,10 @@
       padding: 2.5rem 2rem;
       min-width: 280px;
       transition: all 0.4s ease;
-      border: 1px solid rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(123, 31, 162, 0.1);
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     }
     
     .date-card::before {
@@ -1058,13 +796,13 @@
     
     .date-card:hover {
       transform: translateY(-10px);
-      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
     }
     
     .date-title {
       font-size: 1.2rem;
       margin-bottom: 1rem;
-      color: var(--accent);
+      color: var(--secondary);
       font-weight: 600;
       font-family: 'Cinzel', serif;
     }
@@ -1073,19 +811,19 @@
       font-size: 1.8rem;
       font-weight: 700;
       font-family: 'Orbitron', sans-serif;
-      color: var(--secondary);
+      color: var(--primary);
     }
     
     .cta-button {
       display: inline-block;
       background: var(--gradient);
-      color: var(--primary);
+      color: var(--light);
       padding: 1.2rem 3rem;
       border-radius: 50px;
       font-weight: 600;
       text-decoration: none;
       transition: all 0.4s ease;
-      box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+      box-shadow: 0 5px 20px rgba(123, 31, 162, 0.3);
       margin-top: 2rem;
       position: relative;
       overflow: hidden;
@@ -1110,21 +848,21 @@
     
     .cta-button:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+      box-shadow: 0 10px 25px rgba(123, 31, 162, 0.5);
     }
     
     /* Footer */
     footer {
-      background: rgba(5, 5, 5, 0.95);
+      background: rgba(245, 245, 245, 0.95);
       padding: 5rem 0 2rem;
-      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      border-top: 1px solid rgba(123, 31, 162, 0.1);
       position: relative;
     }
     
     .footer-heading {
       font-size: 1.5rem;
       margin-bottom: 1.5rem;
-      color: var(--secondary);
+      color: var(--primary);
       position: relative;
       display: inline-block;
       font-family: 'Cinzel', serif;
@@ -1161,9 +899,9 @@
       justify-content: center;
       width: 50px;
       height: 50px;
-      background: rgba(255, 215, 0, 0.1);
+      background: rgba(123, 31, 162, 0.1);
       border-radius: 50%;
-      color: var(--secondary);
+      color: var(--primary);
       font-size: 1.3rem;
       transition: all 0.3s ease;
       position: relative;
@@ -1193,14 +931,14 @@
     }
     
     .social-icon:hover {
-      color: var(--primary);
+      color: var(--light);
       transform: translateY(-5px);
     }
     
     .copyright {
       text-align: center;
       padding-top: 2rem;
-      border-top: 1px solid rgba(255, 215, 0, 0.1);
+      border-top: 1px solid rgba(123, 31, 162, 0.1);
       margin-top: 3rem;
       opacity: 0.7;
     }
@@ -1213,7 +951,7 @@
       width: 50px;
       height: 50px;
       background: var(--gradient);
-      color: var(--primary);
+      color: var(--light);
       border: none;
       border-radius: 50%;
       display: flex;
@@ -1225,7 +963,7 @@
       visibility: hidden;
       transition: all 0.3s ease;
       z-index: 1000;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     }
     
     #backToTop.show {
@@ -1235,70 +973,7 @@
     
     #backToTop:hover {
       transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    }
-    
-    /* Digital Lines Animation */
-    .digital-lines {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    
-    .line {
-      position: absolute;
-      background: var(--secondary);
-      opacity: 0.1;
-      animation: line-glow 3s infinite alternate;
-    }
-    
-    @keyframes line-glow {
-      0% {
-        opacity: 0.1;
-      }
-      100% {
-        opacity: 0.3;
-      }
-    }
-    
-    /* Particle Animation */
-    .particles-container {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-    
-    .particle {
-      position: absolute;
-      background: var(--secondary);
-      border-radius: 50%;
-      opacity: 0;
-      animation: particle-float 15s infinite linear;
-    }
-    
-    @keyframes particle-float {
-      0% {
-        transform: translateY(100vh) rotate(0deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 0.7;
-      }
-      90% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateY(-100px) rotate(360deg);
-        opacity: 0;
-      }
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     }
     
     /* Text Animation */
@@ -1331,28 +1006,166 @@
     .stagger-animation.visible > *:nth-child(5) { transition-delay: 0.5s; }
     .stagger-animation.visible > *:nth-child(6) { transition-delay: 0.6s; }
     
-    /* Responsive Adjustments */
+    /* MOBILE RESPONSIVENESS FIXES */
+    
+    /* Ensure all content is properly centered on mobile */
     @media (max-width: 992px) {
+      /* Header fixes */
+      .header {
+        padding: 12px 20px;
+      }
+      
+      .navbar {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        z-index: 1001;
+        gap: 10px;
+        width: calc(100vw - 40px);
+        max-width: 300px;
+        text-align: center;
+      }
+      
+      .navbar.active {
+        display: flex;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .logo-container {
+        gap: 15px;
+      }
+      
+      .logo-left, .logo-right {
+        height: 35px;
+      }
+      
+      .brand-text {
+        font-size: 1.2rem;
+      }
+      
+      .navbar a {
+        padding: 12px 20px;
+        text-align: center;
+        font-size: 1rem;
+        width: 100%;
+      }
+      
+      /* Hero section fixes */
+      .hero-content {
+        text-align: center;
+      }
+      
       .hero-title {
         font-size: 3.5rem;
+        text-align: center;
       }
       
       .hero-subtitle {
         font-size: 1.5rem;
+        text-align: center;
       }
       
+      .hero-date {
+        font-size: 1.8rem;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+      }
+      
+      .hero-badge {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        display: block;
+      }
+      
+      /* Section title fixes */
       .section-title {
         font-size: 2.5rem;
+        text-align: center;
+        width: 100%;
+      }
+      
+      .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+      }
+      
+      /* Content alignment fixes */
+      .about-card, .committee-card, .topic-card, .date-card {
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      
+      .about-card h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .committee-body {
+        padding: 1.5rem;
+        text-align: left;
+      }
+      
+      .committee-member {
+        text-align: left;
+      }
+      
+      .dates-container {
+        gap: 1.5rem;
+        justify-content: center;
+      }
+      
+      .date-card {
+        text-align: center;
+      }
+      
+      /* Footer fixes */
+      footer .row > div {
+        text-align: center;
+      }
+      
+      .footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .social-icons {
+        justify-content: center;
+      }
+      
+      .contact-info {
+        text-align: center;
       }
     }
     
     @media (max-width: 768px) {
       .hero-title {
         font-size: 2.8rem;
+        line-height: 1.2;
       }
       
       .hero-subtitle {
         font-size: 1.3rem;
+      }
+      
+      .hero-date {
+        font-size: 1.5rem;
+        padding: 0.4rem 1.2rem;
       }
       
       .section-title {
@@ -1362,11 +1175,188 @@
       .dates-container {
         flex-direction: column;
         align-items: center;
+        gap: 1rem;
       }
       
       .date-card {
         width: 100%;
         max-width: 350px;
+        padding: 2rem 1.5rem;
+      }
+      
+      .topics-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .about-card, .committee-card, .topic-card {
+        padding: 1.5rem;
+      }
+      
+      .committee-header {
+        padding: 1.2rem;
+        font-size: 1.1rem;
+      }
+      
+      .committee-member {
+        margin-bottom: 1rem;
+      }
+      
+      section {
+        padding: 80px 0;
+      }
+      
+      .cta-button {
+        padding: 1rem 2.5rem;
+        font-size: 1rem;
+      }
+      
+      footer {
+        padding: 3rem 0 1.5rem;
+      }
+      
+      .footer-heading {
+        font-size: 1.3rem;
+      }
+      
+      .social-icons {
+        gap: 1rem;
+      }
+      
+      .social-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .logo-container {
+        gap: 10px;
+      }
+      
+      .logo-left, .logo-right {
+        height: 30px;
+      }
+      
+      .brand-text {
+        font-size: 1.1rem;
+      }
+      
+      .header {
+        padding: 10px 15px;
+      }
+      
+      .navbar {
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100vw - 30px);
+      }
+      
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .hero-date {
+        font-size: 1.3rem;
+      }
+      
+      .hero-badge {
+        font-size: 0.9rem;
+        padding: 0.4rem 1.2rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .about-card h3, .topic-card h4 {
+        font-size: 1.3rem;
+      }
+      
+      .date-title {
+        font-size: 1.1rem;
+      }
+      
+      .date-value {
+        font-size: 1.5rem;
+      }
+      
+      .committee-header {
+        font-size: 1rem;
+        padding: 1rem;
+      }
+      
+      .committee-body {
+        padding: 1.2rem;
+      }
+      
+      .member-name {
+        font-size: 0.95rem;
+      }
+      
+      .member-role {
+        font-size: 0.85rem;
+      }
+      
+      .footer-heading {
+        font-size: 1.2rem;
+      }
+      
+      .contact-info p {
+        font-size: 0.95rem;
+      }
+    }
+    
+    @media (max-width: 400px) {
+      .logo-left, .logo-right {
+        height: 25px;
+      }
+      
+      .brand-text {
+        font-size: 1rem;
+      }
+      
+      .hero-title {
+        font-size: 1.8rem;
+      }
+      
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+      
+      .hero-date {
+        font-size: 1.1rem;
+        padding: 0.3rem 1rem;
+      }
+      
+      .section-title {
+        font-size: 1.6rem;
+      }
+      
+      .about-card, .committee-card, .topic-card {
+        padding: 1.2rem;
+      }
+      
+      .date-card {
+        padding: 1.5rem 1rem;
+      }
+      
+      .date-title {
+        font-size: 1rem;
+      }
+      
+      .date-value {
+        font-size: 1.3rem;
+      }
+      
+      .cta-button {
+        padding: 0.8rem 2rem;
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -1407,59 +1397,35 @@
 
   <!-- Main Website Content -->
   <div id="main-content" style="display: none;">
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg">
-      <div class="container">
-        <div class="logo-container">
-          <!-- First Logo -->
-          <img src="assets/college.png" alt="Rajalakshmi Engineering College Logo" class="logo">
-          
-          <!-- Second Logo -->
-          <img src="assets/ieee_cs.png" alt="IEEE Logo" class="logo">
-          
-          <!-- Brand Text -->
-          <span class="brand-text">ICCDS 2026</span>
-        </div>
-        
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <i class="fas fa-bars"></i>
-        </button>
-        
-        <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a class="nav-link active" href="#home">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#committee">Committee</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#call-for-papers">Call for Papers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#registration">Registration</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-          </ul>
-        </div>
+    <!-- Header with Navigation -->
+    <header class="header">
+      <div class="logo-container">
+        <img src="assets/college.png" class="logo-left" alt="Rajalakshmi Engineering College Logo" />
+        <img src="assets/ieee_cs.png" class="logo-right" alt="IEEE Logo" />
+        <span class="brand-text">ICCDS 2026</span>
       </div>
-    </nav>
+      
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#committee">Committee</a>
+        <a href="#call-for-papers">Call for Papers</a>
+        <a href="#registration">Registration</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      
+      <button class="mobile-menu-btn" aria-label="Open menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </header>
 
     <!-- Hero Section -->
     <section id="home" class="hero-section">
       <div class="hero-bg"></div>
       
-      <div class="matrix-bg" id="matrix-bg"></div>
-      <div class="particles-container" id="hero-particles"></div>
-      
       <div class="container hero-content">
-        <div class="row align-items-center">
-          <div class="col-lg-8">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
             <h1 class="hero-title fade-in">INTERNATIONAL CONFERENCE ON COMPUTING AND DATA SCIENCE</h1>
             <h2 class="hero-subtitle fade-in">ICCDS 2026</h2>
             <div class="hero-date fade-in">
@@ -1477,14 +1443,11 @@
 
     <!-- About Section -->
     <section id="about" class="about-section">
-      <div class="digital-lines" id="about-lines"></div>
-      <div class="particles-container" id="about-particles"></div>
-      
       <div class="container">
         <h2 class="section-title text-center fade-in">About ICCDS 2026</h2>
         
-        <div class="row mt-5 stagger-animation">
-          <div class="col-lg-4 mb-4">
+        <div class="row mt-5 stagger-animation justify-content-center">
+          <div class="col-lg-4 col-md-6 mb-4">
             <div class="about-card">
               <h3>About College</h3>
               <p>Rajalakshmi Engineering College, an Autonomous institution affiliated to Anna University, Chennai, was established in 1997 under the aegis of Rajalakshmi Educational Trust.</p>
@@ -1492,7 +1455,7 @@
             </div>
           </div>
           
-          <div class="col-lg-4 mb-4">
+          <div class="col-lg-4 col-md-6 mb-4">
             <div class="about-card">
               <h3>About Department</h3>
               <p>Since its inception in 1997, the Department of Computer Science and Engineering has been continuously making progress in teaching and R&D activities.</p>
@@ -1500,7 +1463,7 @@
             </div>
           </div>
           
-          <div class="col-lg-4 mb-4">
+          <div class="col-lg-4 col-md-6 mb-4">
             <div class="about-card">
               <h3>About Conference</h3>
               <p>This conference focuses on the evolving requirement for intelligent computing and data science, presenting an integrated platform for advanced and multi-disciplinary research.</p>
@@ -1514,14 +1477,12 @@
     <!-- Committee Section -->
     <section id="committee" class="committee-section">
       <div class="committee-bg"></div>
-      <div class="digital-lines" id="committee-lines"></div>
-      <div class="particles-container" id="committee-particles"></div>
       
       <div class="container">
         <h2 class="section-title text-center fade-in">Committee</h2>
         
-        <div class="row mt-5 stagger-animation">
-          <div class="col-lg-4">
+        <div class="row mt-5 stagger-animation justify-content-center">
+          <div class="col-lg-4 col-md-6 mb-4">
             <div class="committee-card">
               <div class="committee-header">
                 CHIEF PATRONS
@@ -1545,7 +1506,7 @@
             </div>
           </div>
           
-          <div class="col-lg-4">
+          <div class="col-lg-4 col-md-6 mb-4">
             <div class="committee-card">
               <div class="committee-header">
                 PATRONS
@@ -1574,7 +1535,7 @@
             </div>
           </div>
           
-          <div class="col-lg-4">
+          <div class="col-lg-4 col-md-6 mb-4">
             <div class="committee-card">
               <div class="committee-header">
                 CONVENER & COORDINATORS
@@ -1604,8 +1565,6 @@
     <!-- Call for Papers Section -->
     <section id="call-for-papers" class="cfp-section">
       <div class="cfp-bg"></div>
-      <div class="digital-lines" id="cfp-lines"></div>
-      <div class="particles-container" id="cfp-particles"></div>
       
       <div class="container">
         <h2 class="section-title text-center fade-in">Call for Papers</h2>
@@ -1615,7 +1574,7 @@
           <p>Paper submissions will be reviewed and evaluated based on the originality, technical quality and relevance to conference.</p>
         </div>
         
-        <h4 class="text-center mb-4 fade-in" style="color: var(--accent);">TOPICS OF INTEREST INCLUDE, BUT NOT LIMITED TO</h4>
+        <h4 class="text-center mb-4 fade-in" style="color: var(--secondary);">TOPICS OF INTEREST INCLUDE, BUT NOT LIMITED TO</h4>
         
         <div class="topics-container stagger-animation">
           <div class="topic-card">
@@ -1669,8 +1628,6 @@
     <!-- Registration Section -->
     <section id="registration" class="registration-section">
       <div class="registration-bg"></div>
-      <div class="digital-lines" id="registration-lines"></div>
-      <div class="particles-container" id="registration-particles"></div>
       
       <div class="container">
         <h2 class="section-title text-center fade-in">Important Dates</h2>
@@ -1692,17 +1649,19 @@
           </div>
         </div>
         
-        <a href="register.html" class="cta-button fade-in">
-          Register Now
-        </a>
+        <div class="text-center">
+          <a href="register.html" class="cta-button fade-in">
+            Register Now
+          </a>
+        </div>
       </div>
     </section>
 
     <!-- Footer -->
     <footer id="contact">
       <div class="container">
-        <div class="row">
-          <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 mb-5 mb-lg-0 text-center">
             <h4 class="footer-heading fade-in">Reach Us</h4>
             <div class="contact-info fade-in">
               <h5>Rajalakshmi Engineering College</h5>
@@ -1713,21 +1672,21 @@
             </div>
           </div>
           
-          <div class="col-lg-6">
+          <div class="col-lg-6 text-center">
             <h4 class="footer-heading fade-in">Contact Us</h4>
             <div class="contact-info fade-in">
               <p><strong>Dr. N. Duraimurugan</strong><br>
                 Associate Professor, Department of CSE<br>
-                <a href="tel:9944915267" class="text-white"><i class="fas fa-phone me-2"></i>9944915267</a>
+                <a href="tel:9944915267" class="text-dark"><i class="fas fa-phone me-2"></i>9944915267</a>
               </p>
               
               <p><strong>Dr. K. Ananthajothi</strong><br>
                 Professor, Department of CSE<br>
-                <a href="tel:9994075769" class="text-white"><i class="fas fa-phone me-2"></i>9994075769</a>
+                <a href="tel:9994075769" class="text-dark"><i class="fas fa-phone me-2"></i>9994075769</a>
               </p>
             </div>
             
-            <div class="social-icons fade-in">
+            <div class="social-icons fade-in justify-content-center">
               <a href="https://instagram.com/rec_chennai" class="social-icon" target="_blank">
                 <i class="fab fa-instagram"></i>
               </a>
@@ -1767,9 +1726,6 @@
       const mainContent = document.getElementById('main-content');
       const titleSpans = document.querySelectorAll('.splash-title span');
       
-      // Create advanced background elements
-      createSplashBackground();
-      
       // Set up letter animations with staggered delays
       titleSpans.forEach((span, index) => {
         span.style.animationDelay = `${1.5 + (index * 0.15)}s`;
@@ -1790,84 +1746,58 @@
       }, 6500);
     }
     
-    // Create advanced background elements
-    function createSplashBackground() {
-      const splashContainer = document.querySelector('.splash-container');
-      
-      // Create particles
-      for (let i = 0; i < 30; i++) {
-        const particle = document.createElement('div');
-        particle.classList.add('splash-particle');
-        
-        // Random properties
-        const size = Math.random() * 5 + 1;
-        const left = Math.random() * 100;
-        const delay = Math.random() * 15;
-        const duration = Math.random() * 10 + 15;
-        
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${left}%`;
-        particle.style.animationDelay = `${delay}s`;
-        particle.style.animationDuration = `${duration}s`;
-        
-        splashContainer.appendChild(particle);
-      }
-      
-      // Create digital lines
-      for (let i = 0; i < 15; i++) {
-        const line = document.createElement('div');
-        line.classList.add('splash-line');
-        
-        // Random properties
-        const top = Math.random() * 100;
-        const left = Math.random() * 100;
-        const width = Math.random() * 200 + 50;
-        const height = Math.random() * 3 + 1;
-        const rotation = Math.random() * 360;
-        const delay = Math.random() * 3;
-        
-        line.style.top = `${top}%`;
-        line.style.left = `${left}%`;
-        line.style.width = `${width}px`;
-        line.style.height = `${height}px`;
-        line.style.transform = `rotate(${rotation}deg)`;
-        line.style.animationDelay = `${delay}s`;
-        
-        splashContainer.appendChild(line);
-      }
-    }
-    
-    // Navbar scroll effect
-    function initNavbarScroll() {
+    // Header scroll effect
+    function initHeaderScroll() {
       window.addEventListener('scroll', function() {
-        const navbar = document.querySelector('.navbar');
+        const header = document.querySelector('.header');
         if (window.scrollY > 50) {
-          navbar.classList.add('scrolled');
+          header.classList.add('scrolled');
         } else {
-          navbar.classList.remove('scrolled');
+          header.classList.remove('scrolled');
         }
       });
+    }
+    
+    // Mobile menu toggle
+    function initMobileMenu() {
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const navbar = document.querySelector('.navbar');
+      
+      if (mobileMenuBtn && navbar) {
+        mobileMenuBtn.addEventListener('click', function() {
+          navbar.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (window.innerWidth <= 992 && !e.target.closest('.navbar') && 
+              !e.target.closest('.mobile-menu-btn') && navbar.classList.contains('active')) {
+            navbar.classList.remove('active');
+          }
+        });
+      }
     }
     
     // Back to top button
     function initBackToTop() {
       const backToTopButton = document.getElementById('backToTop');
       
-      window.addEventListener('scroll', function() {
-        if (window.pageYOffset > 300) {
-          backToTopButton.classList.add('show');
-        } else {
-          backToTopButton.classList.remove('show');
-        }
-      });
-      
-      backToTopButton.addEventListener('click', function() {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth'
+      if (backToTopButton) {
+        window.addEventListener('scroll', function() {
+          if (window.pageYOffset > 300) {
+            backToTopButton.classList.add('show');
+          } else {
+            backToTopButton.classList.remove('show');
+          }
         });
-      });
+        
+        backToTopButton.addEventListener('click', function() {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
     }
     
     // Smooth scrolling for navigation links
@@ -1887,95 +1817,19 @@
             });
             
             // Update active nav link
-            document.querySelectorAll('.nav-link').forEach(link => {
+            document.querySelectorAll('.navbar a').forEach(link => {
               link.classList.remove('active');
             });
             this.classList.add('active');
             
             // Close mobile menu when clicking a link
-            const navbarCollapse = document.querySelector('.navbar-collapse');
-            if (navbarCollapse.classList.contains('show')) {
-              const bsCollapse = new bootstrap.Collapse(navbarCollapse);
-              bsCollapse.hide();
+            const navbar = document.querySelector('.navbar');
+            if (navbar && navbar.classList.contains('active')) {
+              navbar.classList.remove('active');
             }
           }
         });
       });
-    }
-    
-    // Matrix animation
-    function createMatrix() {
-      const container = document.getElementById('matrix-bg');
-      const chars = '';
-      
-      for (let i = 0; i < 100; i++) {
-        const char = document.createElement('div');
-        char.classList.add('matrix-char');
-        
-        // Random properties
-        const left = Math.random() * 100;
-        const delay = Math.random() * 10;
-        const duration = Math.random() * 10 + 10;
-        const charIndex = Math.floor(Math.random() * chars.length);
-        
-        char.textContent = chars[charIndex];
-        char.style.left = `${left}%`;
-        char.style.animationDelay = `${delay}s`;
-        char.style.animationDuration = `${duration}s`;
-        
-        container.appendChild(char);
-      }
-    }
-    
-    // Digital lines animation
-    function createDigitalLines(containerId) {
-      const container = document.getElementById(containerId);
-      
-      for (let i = 0; i < 20; i++) {
-        const line = document.createElement('div');
-        line.classList.add('line');
-        
-        // Random properties
-        const top = Math.random() * 100;
-        const left = Math.random() * 100;
-        const width = Math.random() * 200 + 50;
-        const height = Math.random() * 3 + 1;
-        const rotation = Math.random() * 360;
-        const delay = Math.random() * 3;
-        
-        line.style.top = `${top}%`;
-        line.style.left = `${left}%`;
-        line.style.width = `${width}px`;
-        line.style.height = `${height}px`;
-        line.style.transform = `rotate(${rotation}deg)`;
-        line.style.animationDelay = `${delay}s`;
-        
-        container.appendChild(line);
-      }
-    }
-    
-    // Particle animation
-    function createParticles(containerId, count = 30) {
-      const container = document.getElementById(containerId);
-      
-      for (let i = 0; i < count; i++) {
-        const particle = document.createElement('div');
-        particle.classList.add('particle');
-        
-        // Random properties
-        const size = Math.random() * 5 + 1;
-        const left = Math.random() * 100;
-        const delay = Math.random() * 15;
-        const duration = Math.random() * 10 + 15;
-        
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${left}%`;
-        particle.style.animationDelay = `${delay}s`;
-        particle.style.animationDuration = `${duration}s`;
-        
-        container.appendChild(particle);
-      }
     }
     
     // Fade in animation on scroll
@@ -1994,21 +1848,10 @@
     
     // Initialize main website
     function initMainWebsite() {
-      initNavbarScroll();
+      initHeaderScroll();
+      initMobileMenu();
       initBackToTop();
       initSmoothScrolling();
-      
-      createMatrix();
-      createDigitalLines('about-lines');
-      createDigitalLines('committee-lines');
-      createDigitalLines('cfp-lines');
-      createDigitalLines('registration-lines');
-      
-      createParticles('hero-particles', 50);
-      createParticles('about-particles', 30);
-      createParticles('committee-particles', 30);
-      createParticles('cfp-particles', 30);
-      createParticles('registration-particles', 30);
       
       // Initial check for fade in elements
       checkFadeIn();
